@@ -212,7 +212,7 @@ The chunk-size sweep shows the trade-off between starting a new answer promptly 
 
 ![Per-request token generation timeline](results/token_timeline.png)
 
-The generated summaries report measured TTFT (p50/p90/p99), inter-token latency (p50/p99/max), end-to-end latency, throughput, and makespan. `comparison_summary.csv` and `comparison_summary.md` compare paired normal/chunked runs; negative latency change is an improvement, while positive throughput change is an improvement. Expect chunked scheduling to avoid decode-only stalls during long prefills; it can also increase a request's TTFT and attention/cache overhead. The outcome should be evaluated on the target GPU rather than assumed in advance.
+The generated summaries report measured TTFT (p50/p90/p99), inter-token latency (p50/p99/max), end-to-end latency, throughput, and makespan. `comparison_summary.csv` and `comparison_summary.md` compare paired normal/chunked runs; negative latency change is an improvement, while positive throughput change is an improvement. Expect chunked scheduling to avoid decode-only stalls during long prefills. The outcome should be evaluated on the target GPU rather than assumed in advance.
 
 ## Limitations
 
